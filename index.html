@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05030f">
+<title>به مناسبتِ بی‌مناسبتی · برای مامان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Lalezar&family=Cinzel:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#05030f;
+  --bg-mid:#0d0a1a;
+  --paper:rgba(250, 243, 224, 0.95);
+  --paper-2:rgba(243, 230, 196, 0.95);
+  --paper-3:rgba(232, 213, 168, 0.95);
+  --ink:#1a0f05;
+  --ink-soft:#3a2510;
+  --ink-faint:#6a5030;
+  --gold:#d4a942;
+  --gold-bright:#ffd97a;
+  --wine:#8b2a3d;
+  --wine-bright:#c4405a;
+  --cream:#f5e8cc;
+  --neon-pink:#ff2a8e;
+  --neon-cyan:#00f0ff;
+  --neon-purple:#b537f2;
+  --neon-green:#00ff9d;
+  --neon-orange:#ff8c1a;
+  --bounce:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--bg-deep);
+  color:var(--ink);
+  font-family:"Vazirmatn",system-ui,sans-serif;
+  font-weight:500;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  line-height:2;
+}
+
+/* ============ DEEP SPACE BACKGROUND ============ */
+.bg-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bg-gradient{
+  z-index:0;
+  background:linear-gradient(135deg, #05030f 0%, #0d0a1a 30%, #1a0b2e 60%, #0d0a1a 80%, #05030f 100%);
+  background-size:400% 400%;
+  animation:gradientShift 30s ease infinite;
+}
+@keyframes gradientShift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.bg-nebula{
+  z-index:1;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(181,55,242,.2), transparent 50%),
+    radial-gradient(ellipse at 80% 60%, rgba(0,240,255,.15), transparent 50%),
+    radial-gradient(ellipse at 50% 10%, rgba(255,42,142,.15), transparent 50%),
+    radial-gradient(ellipse at 70% 90%, rgba(212,169,66,.1), transparent 50%);
+  animation:nebulaPulse 15s ease-in-out infinite;
+  filter: blur(40px);
+}
+@keyframes nebulaPulse{
+  0%,100%{opacity:.5;transform:scale(1) rotate(0deg)}
+  50%{opacity:.9;transform:scale(1.1) rotate(5deg)}
+}
+.bg-vignette{
+  z-index:5;
+  background:radial-gradient(ellipse at 50% 45%, transparent 20%, rgba(0,0,0,.85) 100%);
+}
+
+#starLayer, #constellationLayer, #petalLayer, #orbLayer, #bubbleLayer {z-index:2}
+#constellationLayer {opacity: .5;}
+#petalLayer {z-index:3}
+
+/* Stars */
+.star{
+  position:absolute;width:2px;height:2px;
+  background:#fff;border-radius:50%;
+  box-shadow:0 0 8px #fff, 0 0 15px currentColor;
+  animation:twinkle var(--dur) ease-in-out infinite;
+  color:var(--color);
+}
+@keyframes twinkle{
+  0%,100%{opacity:.1;transform:scale(.5)}
+  50%{opacity:1;transform:scale(1.5)}
+}
+
+/* Constellations */
+.constellation {
+  position: absolute; inset: 0;
+  stroke: var(--gold); stroke-width: 1.5; fill: none;
+  opacity: 0.4;
+  filter: drop-shadow(0 0 8px var(--gold));
+  animation: constPulse 10s infinite alternate;
+}
+.constellation path { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawConst 20s linear infinite; }
+.constellation circle { fill: #fff; stroke: none; filter: drop-shadow(0 0 5px var(--gold-bright)); }
+@keyframes constPulse { 0% { opacity: 0.2; } 100% { opacity: 0.6; } }
+@keyframes drawConst { 0% { stroke-dashoffset: 1000; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1000; } }
+
+/* Orbs */
+.orb{
+  position:absolute;
+  width:var(--size);height:var(--size);
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.8), var(--color) 40%, transparent 75%);
+  filter:blur(3px);
+  animation:orbFloat var(--dur) ease-in-out infinite;
+  box-shadow:0 0 50px var(--color), 0 0 100px var(--color);
+  opacity:.4;
+}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(30px,-40px) scale(1.1)}
+  50%{transform:translate(-20px,-70px) scale(.9)}
+  75%{transform:translate(-40px,-30px) scale(1.05)}
+}
+
+/* Petals */
+.petal{
+  position:absolute;top:-30px;
+  width:12px;height:12px;border-radius:50% 0 50% 50%;
+  opacity:.6;
+  animation:petalFall var(--dur) linear infinite;
+  filter:blur(.5px) drop-shadow(0 0 10px currentColor);
+  color:var(--color);
+  background:var(--color);
+}
+@keyframes petalFall{
+  0%{transform:translateY(-40px) rotate(0deg) translateX(0);opacity:0}
+  10%{opacity:.8}
+  90%{opacity:.4}
+  100%{transform:translateY(105vh) rotate(900deg) translateX(60px);opacity:0}
+}
+
+/* Bubbles */
+.bubble{
+  position:absolute;
+  font-size:var(--size);
+  opacity:.15;
+  animation:bubbleFloat var(--dur) ease-in-out infinite;
+  filter:drop-shadow(0 0 15px currentColor) drop-shadow(0 0 30px currentColor);
+  color:var(--color);
+}
+@keyframes bubbleFloat{
+  0%,100%{transform:translate(0,0) scale(1);opacity:.1}
+  50%{transform:translate(40px,-50px) scale(1.3);opacity:.3}
+}
+
+/* ============ PROGRESS ============ */
+.top-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:400;background:rgba(255,255,255,.05);}
+.top-progress-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--gold),var(--neon-purple),var(--neon-cyan),var(--gold));
+  background-size:200% 100%;
+  animation:progressShimmer 3s linear infinite;
+  box-shadow:0 0 20px var(--gold), 0 0 40px var(--neon-purple);
+  transition:width .15s linear;
+}
+@keyframes progressShimmer{to{background-position:200% 0}}
+
+/* ============ MUSIC TOGGLE ============ */
+.music-toggle{
+  position:fixed; top:16px; left:16px; z-index:950;
+  width:50px; height:50px; border-radius:50%;
+  background:rgba(5,3,15,.6); border:1px solid var(--gold);
+  color:var(--gold); cursor:pointer; display:grid; place-items:center;
+  box-shadow:0 0 20px rgba(212,169,66,.3), inset 0 0 10px rgba(212,169,66,.2);
+  backdrop-filter:blur(10px);
+  transition:all .3s ease;
+}
+.music-toggle:hover{ transform:scale(1.1); box-shadow:0 0 30px rgba(212,169,66,.6); }
+.music-toggle.on { animation:pulseGold 2s infinite; }
+@keyframes pulseGold { 0%,100%{box-shadow:0 0 15px rgba(212,169,66,.3)} 50%{box-shadow:0 0 40px rgba(212,169,66,.8)} }
+.music-toggle .mt-icon{ font-size:1.4rem; }
+
+/* ============ COVER ============ */
+.cover{
+  position:fixed;inset:0;z-index:900;
+  display:flex;align-items:center;justify-content:center;
+  background: radial-gradient(circle at 50% 30%, #1a0b2e 0%, #05030f 80%);
+  cursor:pointer;padding:20px;
+  transition:opacity 1.5s ease, transform 1.5s var(--ease);
+  overflow:hidden;
+}
+.cover.open{opacity:0;pointer-events:none;transform:scale(.9)}
+.cover-frame{
+  position:absolute;inset:20px;
+  border:1px solid rgba(212,169,66,.4);
+  border-radius:12px;
+  pointer-events:none;
+  box-shadow: inset 0 0 50px rgba(212,169,66,.1), 0 0 50px rgba(212,169,66,.1);
+}
+.cover-frame::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(0,240,255,.3);border-radius:8px;}
+.cover-inner{
+  position:relative;text-align:center;z-index:2;
+  max-width:600px;padding:20px;
+  animation:coverFloat 6s ease-in-out infinite;
+}
+@keyframes coverFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.cover-seal{
+  width:110px;height:110px;margin:0 auto 30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffd97a, #4a0e4e 80%);
+  display:grid;place-items:center;
+  font-family:"Gulzar",serif;font-size:3rem;color:#fff;
+  text-shadow:0 0 30px #fff, 0 0 60px var(--gold);
+  box-shadow:inset 0 0 20px rgba(255,255,255,.8), 0 0 80px var(--gold);
+  border:2px solid rgba(255,255,255,.3);
+  animation:sealPulse 3s ease-in-out infinite;
+}
+@keyframes sealPulse{
+  0%,100%{box-shadow:inset 0 0 20px rgba(255,255,255,.5), 0 0 60px var(--gold)}
+  50%{box-shadow:inset 0 0 30px rgba(255,255,255,.9), 0 0 120px var(--neon-pink)}
+}
+.cover-kicker{
+  font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.6em;
+  color:var(--gold-bright);margin-bottom:20px;
+  text-shadow:0 0 15px var(--gold);
+}
+.cover-title{
+  font-family:"Gulzar",serif;font-size:clamp(2.5rem,9vw,4rem);color:#fff;line-height:1.3;margin-bottom:16px;
+  text-shadow:0 0 20px var(--neon-purple), 0 0 50px var(--gold);
+}
+.cover-sub{
+  font-family:"Vazirmatn",sans-serif;font-size:clamp(1rem,4vw,1.15rem);
+  color:var(--cream);opacity:.8;line-height:2;margin-bottom:40px;
+}
+.cover-sub em{
+  font-family:"Amiri",serif;font-style:normal;
+  color:var(--gold-bright);font-size:1.2em;
+  text-shadow:0 0 20px var(--gold);
+}
+.cover-tap{
+  display:inline-flex;align-items:center;gap:12px;padding:16px 36px;
+  background:rgba(212,169,66,.1);
+  color:#fff;border:1px solid var(--gold);border-radius:100px;
+  font-family:"Vazirmatn",sans-serif;font-weight:700;font-size:1.05rem;
+  animation:tapPulse 3s ease-in-out infinite;
+  text-shadow:0 0 10px var(--gold);
+}
+@keyframes tapPulse{
+  0%,100%{box-shadow:0 0 20px rgba(212,169,66,.2);transform:scale(1)}
+  50%{box-shadow:0 0 40px rgba(212,169,66,.6);transform:scale(1.03)}
+}
+.cover-tap .dot{
+  width:10px;height:10px;border-radius:50%;background:var(--gold-bright);
+  box-shadow:0 0 15px var(--gold-bright);
+  animation:pulseDot 1.5s ease-in-out infinite;
+}
+@keyframes pulseDot{50%{opacity:.3;transform:scale(.5)}}
+
+/* ============ BOOK & SECTIONS ============ */
+.book{
+  position:relative;max-width:800px;margin:0 auto;padding:80px 16px 140px;
+  opacity:0;transform:translateY(40px);
+  transition:opacity 1.5s ease, transform 1.5s var(--ease);
+  z-index:6;
+}
+.book.visible{opacity:1;transform:none}
+
+.section{
+  margin-bottom:80px;position:relative;
+  opacity:0;transform:translateY(100px) scale(.95);
+  transition:opacity 1.2s var(--ease), transform 1.2s var(--bounce);
+  perspective:1400px;
+}
+.section.in{opacity:1;transform:none}
+
+.sheet{
+  position:relative;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,.8), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(212,169,66,.1), transparent 50%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+  box-shadow:
+    0 0 0 1px rgba(212,169,66,.6),
+    0 0 60px rgba(212,169,66,.2),
+    0 30px 90px rgba(0,0,0,.9),
+    inset 0 0 80px rgba(212,169,66,.05);
+  padding:clamp(40px,7vw,64px) clamp(26px,5.5vw,52px);
+  border-radius:6px 6px 20px 20px;
+  transition:transform .15s ease-out, box-shadow .4s ease;
+  transform-style:preserve-3d;
+  will-change:transform;
+  backdrop-filter: blur(10px);
+}
+.sheet::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg, transparent, var(--gold), var(--neon-cyan), var(--gold), transparent);
+  border-radius:6px 6px 0 0;
+}
+.sheet::after{
+  content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/></svg>");
+  opacity:.15;mix-blend-mode:multiply;pointer-events:none;border-radius:20px;
+}
+.sheet > *{position:relative;z-index:1}
+
+.section[data-accent="gold"]{--accent:var(--gold)}
+.section[data-accent="pink"]{--accent:var(--neon-pink)}
+.section[data-accent="cyan"]{--accent:var(--neon-cyan)}
+.section[data-accent="purple"]{--accent:var(--neon-purple)}
+.section[data-accent="green"]{--accent:var(--neon-green)}
+.section[data-accent="orange"]{--accent:var(--neon-orange)}
+
+.flourish{position:absolute;width:70px;height:70px;color:var(--accent, var(--gold));opacity:.5;pointer-events:none;z-index:2;filter:drop-shadow(0 0 10px currentColor);}
+.flourish.tl{top:16px;right:16px}.flourish.tr{top:16px;left:16px;transform:scaleX(-1)}
+.flourish.bl{bottom:16px;right:16px;transform:scaleY(-1)}.flourish.br{bottom:16px;left:16px;transform:scale(-1,-1)}
+.flourish svg{width:100%;height:100%}
+
+.chap-kicker{
+  text-align:center;font-family:"Cinzel",serif;font-size:.75rem;letter-spacing:.5em;
+  color:var(--accent, var(--gold));margin-bottom:16px;font-weight:700;
+  text-shadow:0 0 15px currentColor;
+}
+.chap-title{
+  text-align:center;font-family:"Gulzar",serif;font-size:clamp(2.2rem,8vw,3rem);
+  color:var(--ink);line-height:1.3;margin-bottom:10px;
+  text-shadow: 2px 2px 0 rgba(212,169,66,.3);
+}
+.chap-tag{
+  text-align:center;font-family:"Amiri",serif;font-style:italic;
+  font-size:clamp(.95rem,3.8vw,1.1rem);color:var(--ink-soft);margin-bottom:30px;
+}
+
+.body-text{
+  font-family:"Vazirmatn",sans-serif;font-size:clamp(1.05rem,4vw,1.18rem);
+  line-height:2.3;color:var(--ink);text-align:justify;text-justify:inter-word;
+}
+.body-text p{margin-bottom:24px}.body-text p:last-child{margin-bottom:0}
+.body-text strong{color:var(--wine);font-weight:800;background:linear-gradient(transparent 60%, rgba(212,169,66,.4) 60%);padding:0 4px;}
+.body-text em{font-style:italic;color:var(--ink-soft);font-weight:600}
+.fw{display:inline-block;font-family:"Gulzar",serif;font-size:1.5em;color:var(--wine);margin-left:.15em;text-shadow:1px 1px 0 rgba(212,169,66,.5);}
+
+.dialogue{
+  position:relative;margin:24px 0;padding:20px 54px 20px 26px;
+  background:linear-gradient(135deg, rgba(255,255,255,.7), rgba(250,240,220,.9));
+  border:1px solid rgba(42,26,10,.15);
+  border-right:4px solid var(--accent, var(--gold));
+  border-radius:0 14px 14px 0;
+  font-family:"Vazirmatn",sans-serif;font-style:italic;
+  font-size:clamp(1rem,3.8vw,1.1rem);line-height:2;color:var(--ink-soft);font-weight:600;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+.dialogue::before{
+  content:"❝";position:absolute;top:-6px;right:14px;
+  font-family:Georgia,serif;font-size:2.8rem;color:var(--accent, var(--gold));opacity:.6;
+}
+.dialogue.no-q::before{content:none}
+
+/* REVELIO EFFECT */
+.rv{display:inline;opacity:0;filter:blur(8px);transition:opacity .8s ease-out, filter .8s ease-out;}
+.rv.on{opacity:1;filter:blur(0);}
+
+/* ASIDES & HADITHS */
+.aside{
+  position:relative;margin:30px 0;padding:24px 28px;
+  background:rgba(255,255,255,.5);
+  border:1px solid rgba(42,26,10,.1);
+  border-right:4px solid var(--accent, var(--neon-cyan));
+  border-radius:14px;
+  font-family:"Vazirmatn",sans-serif;font-style:italic;
+  font-size:clamp(.95rem,3.7vw,1.05rem);line-height:2;color:var(--ink-soft);
+  box-shadow: 0 5px 25px rgba(0,0,0,.05);
+}
+.aside::before{
+  content:attr(data-label);position:absolute;top:-13px;right:20px;
+  background:var(--accent, var(--neon-cyan));color:#fff;
+  font-family:"Vazirmatn",sans-serif;font-size:.7rem;letter-spacing:.1em;
+  padding:3px 12px;border-radius:100px;font-weight:800;font-style:normal;
+  box-shadow: 0 0 15px var(--accent, var(--neon-cyan));
+}
+.aside strong{color:var(--wine);font-weight:800;font-style:normal}
+
+.hadith{
+  position:relative;margin:36px 0;padding:30px 34px;
+  background:linear-gradient(135deg, var(--paper-3), var(--paper-2));
+  border:1px solid var(--gold);border-radius:14px;text-align:center;
+  box-shadow: 0 5px 30px rgba(212,169,66,.15);
+}
+.hadith::before{content:"❦";position:absolute;top:-14px;right:30px;background:var(--paper-2);color:var(--gold);padding:0 12px;font-size:1.4rem;}
+.hadith::after{content:"❦";position:absolute;bottom:-14px;left:30px;background:var(--paper-2);color:var(--gold);padding:0 12px;font-size:1.4rem;}
+.hadith-ar{font-family:"Amiri",serif;font-size:clamp(1.2rem,4.8vw,1.5rem);color:var(--ink);line-height:2;margin-bottom:14px;font-weight:700;}
+.hadith-fa{font-family:"Vazirmatn",sans-serif;font-size:clamp(1rem,3.8vw,1.1rem);color:var(--ink-soft);line-height:2;margin-bottom:10px;font-weight:600;}
+.hadith-src{font-family:"Vazirmatn",sans-serif;font-size:.8rem;color:var(--ink-faint);font-weight:700;}
+
+/* Joke Hadiths */
+.hadith.joke{border-color:var(--wine);background:linear-gradient(135deg, #fce4ec, #f8bbd0);box-shadow: 0 5px 30px rgba(139,42,61,.15);}
+.hadith.joke::before,.hadith.joke::after{color:var(--wine)}
+.hadith.joke .hadith-src{color:var(--wine)}
+
+.wax-seal{
+  position:relative;margin:48px auto 0;width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffd97a, #8b2a3d 85%);
+  display:grid;place-items:center;font-family:"Gulzar",serif;font-size:1.8rem;color:#fff;
+  box-shadow:inset 0 2px 10px rgba(255,255,255,.5), 0 5px 20px rgba(0,0,0,.6);
+  border:1px solid rgba(255,255,255,.4);
+}
+.wax-seal::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed var(--gold);opacity:.5;animation:rotate 25s linear infinite;}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* FINALE */
+.finale-section{margin-top:120px}
+.finale-sheet{
+  background: radial-gradient(circle at 50% 0%, #1a0b2e, #05030f) !important;
+  color:var(--cream);text-align:center;
+  padding:clamp(60px,10vw,100px) clamp(26px,5.5vw,56px) !important;
+  border:1px solid var(--gold); border-radius:16px;
+  box-shadow:0 0 100px rgba(212,169,66,.2), inset 0 0 120px rgba(212,169,66,.08) !important;
+}
+.finale-sheet::before{display:none}
+.finale-sheet .flourish{color:var(--gold);opacity:.7}
+.finale-candle{font-size:3rem;display:inline-block;margin-bottom:24px;filter:drop-shadow(0 0 30px var(--gold));}
+.finale-kicker{font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.5em;color:var(--gold);margin-bottom:20px;font-weight:700;}
+.finale-title{font-family:"Gulzar",serif;font-size:clamp(2.4rem,9vw,3.4rem);color:#fff;line-height:1.3;margin-bottom:14px;text-shadow:0 0 40px var(--gold);}
+.finale-tag{font-family:"Amiri",serif;font-style:italic;font-size:clamp(1rem,4vw,1.15rem);color:var(--cream);opacity:.7;margin-bottom:50px;}
+.finale-body{font-family:"Vazirmatn",sans-serif;font-size:clamp(1.1rem,4.5vw,1.25rem);line-height:2.3;color:var(--cream);text-align:right;max-width:600px;margin:0 auto;}
+.finale-body p{margin-bottom:24px}
+.finale-body strong{color:var(--gold-bright);font-weight:800;}
+.finale-body em{color:var(--neon-cyan);font-style:italic;font-weight:600;}
+.finale-body .big{font-family:"Gulzar",serif;font-size:1.4em;color:#fff;line-height:1.5;margin:36px 0;text-shadow:0 0 20px rgba(255,255,255,.4);}
+.final-word{
+  display:block;font-family:"Gulzar",serif;font-size:clamp(2.2rem,8vw,3rem);color:var(--gold);
+  margin:56px 0;padding:36px 0;border-top:1px solid rgba(212,169,66,.3);border-bottom:1px solid rgba(212,169,66,.3);
+  text-align:center;text-shadow:0 0 30px var(--gold);
+}
+
+/* MUSIC BUTTONS */
+.music-wrap{margin-top:60px;padding-top:40px;border-top:1px solid rgba(212,169,66,.2);}
+.music-title{font-family:"Gulzar",serif;font-size:clamp(1.6rem,7vw,2rem);color:#fff;margin-bottom:8px;text-shadow:0 0 20px var(--gold);}
+.music-sub{font-family:"Cinzel",serif;font-size:.75rem;letter-spacing:.3em;color:var(--gold);opacity:.8;margin-bottom:36px;}
+.music-bottles{display:flex;justify-content:center;gap:clamp(12px,3vw,24px);flex-wrap:wrap;margin-bottom:30px;}
+.music-btn{
+  flex:0 1 150px;background:rgba(255,255,255,.03);border:1px solid rgba(212,169,66,.4);
+  border-radius:14px;padding:24px 12px 20px;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:12px;transition:all .4s var(--bounce);
+  box-shadow: 0 5px 20px rgba(0,0,0,.3);
+}
+.music-btn:hover{background:rgba(212,169,66,.1);border-color:var(--gold);transform:translateY(-8px);box-shadow: 0 10px 30px rgba(212,169,66,.2);}
+.music-btn .mb-emoji{font-size:2.2rem;filter:drop-shadow(0 0 15px rgba(212,169,66,.6));}
+.music-btn .mb-label{font-family:"Gulzar",serif;font-size:1.2rem;}
+.music-btn .mb-file{font-family:"Cinzel",serif;font-size:.65rem;opacity:.6;}
+.music-btn.playing{border-color:var(--gold-bright);box-shadow:0 0 40px rgba(212,169,66,.5);background:rgba(212,169,66,.15);}
+
+.visualizer{display:none;justify-content:center;align-items:flex-end;gap:6px;height:50px;margin-bottom:24px;}
+.visualizer.on{display:flex}
+.visualizer span{width:5px;background:var(--gold);border-radius:4px;box-shadow:0 0 12px var(--gold);animation:vizBar .8s ease-in-out infinite;}
+.visualizer span:nth-child(1){animation-delay:0s;height:16px}
+.visualizer span:nth-child(2){animation-delay:.12s;height:30px}
+.visualizer span:nth-child(3){animation-delay:.24s;height:42px}
+.visualizer span:nth-child(4){animation-delay:.36s;height:52px}
+.visualizer span:nth-child(5){animation-delay:.24s;height:42px}
+.visualizer span:nth-child(6){animation-delay:.12s;height:30px}
+.visualizer span:nth-child(7){animation-delay:0s;height:16px}
+@keyframes vizBar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1.2)}}
+
+.music-line{margin-top:24px;min-height:60px;font-family:"Vazirmatn",sans-serif;font-size:clamp(1.05rem,4vw,1.15rem);line-height:2;color:var(--cream);font-weight:600;font-style:italic;opacity:0;transition:opacity 1s ease;padding:0 14px;}
+.music-line.show{opacity:1}
+.signature{margin-top:60px;padding-top:30px;border-top:1px dashed rgba(212,169,66,.3);font-family:"Gulzar",serif;font-size:clamp(1.1rem,4.5vw,1.3rem);color:var(--gold);opacity:.9;}
+
+/* BULLSHIT POPUPS (STRICT BOUNDARIES) */
+#bullshitLayer{position:fixed;inset:0;pointer-events:none;z-index:850;overflow:hidden;}
+.bs{
+  position:fixed;pointer-events:auto;
+  max-width:min(340px, calc(100vw - 40px));
+  padding:16px 20px;font-family:"Vazirmatn",sans-serif;
+  font-size:clamp(.95rem,3.8vw,1.05rem);font-weight:700;line-height:1.8;
+  border-radius:14px;animation:bsPop .6s var(--bounce) both;cursor:pointer;
+  color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.2) inset;
+  white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;
+}
+.bs.out{animation:bsOut .5s ease forwards}
+@keyframes bsPop{0%{transform:scale(.8) translateY(20px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes bsOut{to{transform:scale(.8) translateY(-20px);opacity:0}}
+.bs-wa{background:#dcf8c6;border:2px solid #a8d47b;}
+.bs-note{background:#fff3a0;border:2px solid #d4bd4e;font-family:"Lalezar",sans-serif;font-size:1.1em;}
+.bs-toast{background:#ff4d6d;color:#fff;border:2px solid #b82e4a;border-radius:100px;padding:14px 24px;}
+.bs-thought{background:#e0f0ff;border:2px dashed #118ab2;border-radius:24px;}
+.bs-tag{background:#8e44ad;color:#fff;border:2px solid #5c2d75;font-family:"Lalezar",sans-serif;}
+.bs-tag::before{content:"🏷️ "}
+.bs-close{
+  position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;
+  background:#000;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;
+  border:2px solid #fff;cursor:pointer;font-family:monospace;z-index:2;
+}
+
+/* MOBILE */
+@media (max-width:640px){
+  .book{padding:60px 10px 100px}
+  .sheet{padding:32px 20px !important;}
+  .finale-sheet{padding:40px 20px !important}
+  .music-btn{flex:0 1 120px;padding:16px 10px 14px}
+  .music-btn .mb-emoji{font-size:1.8rem}
+  .music-btn .mb-label{font-size:1rem}
+  .flourish{width:40px;height:40px}
+  .section{margin-bottom:50px}
+  .music-toggle{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .section{opacity:1!important;transform:none!important}
+  .rv{opacity:1!important;filter:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer bg-gradient"></div>
+<div class="bg-layer bg-nebula"></div>
+<div class="bg-layer" id="starLayer"></div>
+<div class="bg-layer" id="constellationLayer"></div>
+<div class="bg-layer" id="orbLayer"></div>
+<div class="bg-layer" id="petalLayer"></div>
+<div class="bg-layer" id="bubbleLayer"></div>
+<div class="bg-layer bg-vignette"></div>
+
+<div class="top-progress"><div class="top-progress-fill" id="topProgress"></div></div>
+<button class="music-toggle" id="musicToggle" aria-label="صدا"><span class="mt-icon">♪</span></button>
+<div id="bullshitLayer"></div>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div class="cover-frame"></div>
+  <div class="cover-inner">
+    <div class="cover-seal">م</div>
+    <div class="cover-kicker">۱۴۰۵ · MMXXVI</div>
+    <h1 class="cover-title">به مناسبتِ<br>بی‌مناسبتی</h1>
+    <p class="cover-sub">رساله‌ای در بابِ موجودی که <em>قَدیم</em> است<br>و عطرش، هل و زعفران و آویشن است</p>
+    <div class="cover-tap"><span class="dot"></span> برای باز شدن، لمس کن</div>
+  </div>
+</div>
+
+<div class="book" id="book">
+<!-- OPENING -->
+<section class="section" data-accent="gold">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/><circle cx="4" cy="56" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/><circle cx="4" cy="56" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— نُتِ پایه —</div>
+    <h2 class="chap-title">قَدیم</h2>
+    <p class="chap-tag">رساله‌ای در بابِ چیزی که ابتدا ندارد</p>
+    <div class="body-text">
+      <p><span class="fw">تقدیم</span> به مامانِ عزیز و دوست‌داشتنی، به مناسبتِ <strong>بی‌مناسبتی</strong>.</p>
+      <p>از روزی که یادم میاد، بودی. هیچ شروعِ خاصی نداشت. یعنی اتفاقی نیفتاد که از اون‌جا باهات آشنا شم.</p>
+      <p>توی دین میگن <em>خدا قدیم هست</em> و <em>عالم حادث</em>. یعنی خدا از ابتدا بوده و عالم بعداً ساخته شده.</p>
+      <p>ولی خب، واسه من مادر هم <strong>قدیم</strong> بود. خاطره‌ای ندارم که قبل از مادر رخ داده باشه.</p>
+      <p>تو مثل ستاره قطبی بودی، و من مثل سیاره‌ای که همیشه دورت می‌چرخید. حتی اگه گاهی از دیدم خارج می‌شدی، بازم می‌دونستم که بالای سرم هستی.</p>
+    </div>
+    <div class="aside" data-label="پینوشتِ فلسفی">این را رسماً ثبت می‌کنم: <strong>«برهانِ قِدَمِ مادر»</strong>. تا امروز، متکلمانِ بزرگ قرن‌ها بحث کردند که آیا عالم حادث است یا قدیم، و هیچ‌کدام نفهمیدند که این بحث، یک جوابِ ساده‌تر هم دارد. من در یک بعدازظهرِ معمولی فهمیدم. 😌</div>
+    <div class="hadith"><div class="hadith-ar">الجَنَّةُ تَحتَ أقدامِ الأُمَّهات</div><div class="hadith-fa">بهشت، زیرِ پایِ مادران است.</div><div class="hadith-src">— حدیثِ مشهور نبوی</div></div>
+    <div class="body-text" style="margin-top:26px">
+      <p>راستش می‌دونی، تو خیلی عجیبی. اون‌قدر عجیبی که حتی نمی‌دونم از کجا شروع کنم و چطور داستان رو جلو ببرم.</p>
+      <p>این نیست که یه خاطرهٔ خاص داشته باشیم و اون رو تعریف کنم. <em>کل زندگی‌مون انگار خاطره‌ست.</em></p>
+      <p>چند تاشو مگه می‌تونم تایپ کنم، یا اصلاً یادم بیاد که تک‌تک روزا و تک‌تک ساعتا چه اتفاقی افتاده؟</p>
+      <p>ولی خب. از یه جا شروع می‌کنیم دیگه.</p>
+    </div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- KINDERGARTEN -->
+<section class="section" data-accent="orange">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— فصل اول —</div>
+    <h2 class="chap-title">مهدکودک</h2>
+    <p class="chap-tag">اولین خاطره، اولین ترومای زندگی</p>
+    <div class="body-text">
+      <p><span class="fw">یکی</span> از اولین خاطره‌هام اینه که من و تو، با نظیر و دخترِ خیلی ساکت و آرومش، سلمی بانو، داشتیم پیاده می‌رفتیم مهدکودک.</p>
+      <p>طبق معمول، شما دوتا داشتین نیم کیلو سبزی پاک می‌کردین، و یه سگِ من و یه گرازِ سلمی جون هم افتاده بودیم.</p>
+      <p>اما یهو، حیوونِ سوم وارد داستان شد. <strong>یه سگِ واقعی.</strong></p>
+    </div>
+    <div class="dialogue">بو توبههههههههه، یاد یه کوتوم تو راین گوهتت بیا، ایسون سگ اگرتت، گوهتوم خو مو هم ای عا اگروم.</div>
+    <div class="body-text">
+      <p>حالا بی‌انصافا، به خودتون چرا نمی‌اینننننن؟ خیر سرتون مادرامون بودینا! ما از سگ نمی‌ترسیدیم. <em>از جیغای شما دوتا عروس و خواهرشوهر می‌ترسیدیم.</em> 🤣</p>
+      <p>خلاصه که فکر کنم اولین ترومای زندگیم اون‌جا بود. چطوری پناهِ بچه‌هاتونین واقعاً؟</p>
+      <p>ما خودمون باید حواسمون بهتون می‌بود...</p>
+    </div>
+    <div class="aside" data-label="پینوشت علمی">روان‌شناس‌ها سال‌ها فکر می‌کردند ترومای دوران کودکی از یک واقعهٔ ترسناک می‌آید. اما در این واقعه، هیچ بچه‌ای از سگ نترسید. همه از <strong>صدای مادرها</strong> ترسیدند. اسمِ این سندرم را می‌گذارم: <em>«سندرمِ عروس-خواهرشوهر»</em>. 🔬</div>
+    <div class="hadith joke"><div class="hadith-ar">مَن خافَ مِن کَلبٍ صَغیرٍ فَلیَخَف مِن أُمِّهِ أَکثَر</div><div class="hadith-fa">هر که از سگی کوچک بترسد، باید از مادرش بیشتر بترسد.</div><div class="hadith-src">— اسناد: ساختگیِ صد درصد. 😅</div></div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- CLASS 1 -->
+<section class="section" data-accent="cyan">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— فصل دوم —</div>
+    <h2 class="chap-title">کلاسِ اول</h2>
+    <p class="chap-tag">ماجرای آقای علیدادی و حاملگیِ افسانه‌ای</p>
+    <div class="body-text">
+      <p><span class="fw">زن،</span> این چه کاری بود تو کردی‌ها؟</p>
+      <p>اون موقع جوون بودی، خام بودی، شاید متوجه نبودی. حالا بیا به کارت فکر کن:</p>
+      <p>برداشتی به معلمِ کلاس اولم گفتی:</p>
+    </div>
+    <div class="dialogue">آقای علیدادی من حامله‌ام، نمی‌تونم به درسای بچم برسمممممم؟</div>
+    <div class="body-text">
+      <p>خدا توبه! <strong>«چه رسوا بازی‌ای ابِلفضلللللللل»</strong> 🤣</p>
+      <p>توی فیلم و سریالای جم هم این حرکت قفله: <em>«آقای علیدادی من حاملم...»</em></p>
+      <p>خلاصه که اینم باز قابل هضم بود و جالب‌انگیزناک. (تازه دارم می‌فهمم چه فاجعه‌ای بود. 😅)</p>
+    </div>
+    <div class="aside" data-label="پینوشت تربیتی">افلاطون می‌گفت فیلسوف باید معلم باشد. آقای علیدادی، در آن روز، فیلسوف نبود. آقای علیدادی فقط یک معلمِ کلاس اولی بود که نمی‌دانست با این جمله چه کند. اسمِ این لحظه را می‌گذارم: <strong>«لحظهٔ سقراطیِ آقای علیدادی»</strong>. یعنی لحظه‌ای که یک نفر می‌فهمد فلسفه جوابِ همه‌چیز را ندارد.</div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- CLASS 2 -->
+<section class="section" data-accent="purple">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— فصل سوم —</div>
+    <h2 class="chap-title">کلاسِ دوم</h2>
+    <p class="chap-tag">خودِ دیالوگا داستانن</p>
+    <div class="body-text">
+      <p><span class="fw">ینی</span> خامون ای خشم لولیونم بدتریم بُکُرررررآن. ممد سید هاشُم هم ای دست خامون دل خوشی نداره.</p>
+      <p>اصلاً نیاز نیست داستان رو تعریف کنم. خودِ دیالوگا داستانن:</p>
+    </div>
+    <div class="dialogue">یه یاره سه ساهارررررر، ای گوچگ مونی کار کشیده، گوچگ مونی نهر کردههههه؟</div>
+    <div class="dialogue">آقا عا گوهی خو، غلطی که... (چه بیشعوریگه) ولی کن مو خودوم چو وه کونی اکنوم.</div>
+    <div class="dialogue">نه ینی چههههههه، صب کن مو اگه دگه جواب سلام یم دا...</div>
+    <div class="dialogue">جواب سلامی نده، ولی کن مو سر وه همه جاش اکنوم. فق بره سر کار بابا جان، یه بازیون در نیار.</div>
+    <div class="body-text" style="margin-top:22px"><p>... خلاصه که این داستان ادامه دارد.</p></div>
+    <div class="aside" data-label="پینوشت زبان‌شناسی">سوسور می‌گفت زبان یک نظام است. ولی سوسور لهجهٔ عنبرآبادی را نشنیده بود. اسمِ این کشف را می‌گذارم: <strong>«نظریهٔ عنبرآواییِ زبان»</strong>. دانشجوهای زبان‌شناسی هنوز قبولش نکردن. ولی قبول می‌کنن. 🗣️</div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- CLASS 3 -->
+<section class="section" data-accent="green">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— فصل چهارم —</div>
+    <h2 class="chap-title">کلاسِ سوم</h2>
+    <p class="chap-tag">در دفاع از لهجهٔ عنبرآبادی</p>
+    <div class="body-text"><p><span class="fw">کلاس</span> سوم. <strong>«ای بِرو گمشُووووو»</strong></p></div>
+    <div class="dialogue no-q">+ وجیهه درست حرف بزن، بچه‌ها همشون املاهاشون ریده با این لهجت.</div>
+    <div class="dialogue no-q">× ای برو گمشو، مگه من چیطو گپ می‌زنم؟</div>
+    <div class="body-text" style="margin-top:20px">
+      <p>خدا خونت! یعنی عنبرآواییون در برابرت تهرونی گپ ادهن؟ 🤣</p>
+      <p>و این‌طوری بود که من فهمیدم لهجه، نه یک ضعف است، نه یک اشتباه. یک <em>سوغات</em> است. چیزی که فقط مالِ ماست.</p>
+    </div>
+    <div class="aside" data-label="پینوشت فلسفی">ویتگنشتاین می‌گفت «مرزهای زبانِ من، مرزهای جهانِ من است». مامان در آن روز، مرزهای جهانش را از تهرانی به عنبرآبادی جابه‌جا کرد. یک <strong>انقلابِ کوپرنیکی</strong> بود. کسی متوجه نشد. ولی من متوجه شدم. 💬</div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- CLASS 4-6 & OZRI -->
+<section class="section" data-accent="pink">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— فصل پنجم —</div>
+    <h2 class="chap-title">خاله عذری کبیر</h2>
+    <p class="chap-tag">ورودِ اسطوره به عرصهٔ وجود</p>
+    <div class="body-text">
+      <p><span class="fw">کلاس</span> چهارم هم که هیچی دیگه. روز معلم، رفتم به یه دانشیِ بدبخت گفتم: <strong>«امروز روز بینواست.»</strong></p>
+      <p>گفت: «کی گفته؟»</p>
+      <p>گفتم: <strong>«مامانم.»</strong></p>
+      <p>از همون سال دیگه پیداش نشد. کلاً. 🤣</p>
+    </div>
+    <div class="aside" data-label="پینوشت جامعه‌شناسی">در جامعه‌شناسیِ آموزش، این پدیده را می‌شناسند: <strong>«اثرِ مادر»</strong>. وقتی یک مادر چیزی به بچه‌اش می‌گوید، آن بچه آن را به عنوان <em>حقیقتِ مطلق</em> به جهان ارائه می‌دهد. و جهان، در برابر حقیقتِ مطلقِ یک بچهٔ کلاس چهارمی، تسلیم می‌شود. 🎓</div>
+    <div class="body-text">
+      <p style="margin-top:28px"><span class="fw">و</span> بعد کلاس پنجم که بودم، فکر کنم کم‌کم اسطورهٔ داستان، <strong>شه‌بانو ملکه سلطان جان علیاحضرت حضرت ام‌المونین لعنت‌الله علیه «خاله عذری» کبیر</strong>، ملقب به <em>نگار سیاهکوهی</em>، پا به عرصهٔ وجود گذاشت.</p>
+      <p>و من از آن سن، این بانوی بزرگوار را شناختم. (نشناخته بودم بودر بلکوم. 😅)</p>
+      <p>و داستان‌های حاجیِ خدا بیامرز. (حالا بهل عا موقع خو هنو نمردر. 🤣)</p>
+    </div>
+    
+    <!-- The Requested Joke -->
+    <div class="hadith joke">
+      <div class="hadith-ar">آیت الله سیستانی (دام ظله العالی) فرموده اند: خاله عذری حوری بهشتی است.</div>
+      <div class="hadith-fa">و هر کس در زیارتش کوتاهی کند، دچار عذاب الیم خواهد شد.</div>
+      <div class="hadith-src">— اسناد: ما این را ساختیم. لطفاً به کسی نگویید. 🤫😂</div>
+    </div>
+
+    <div class="body-text">
+      <p style="margin-top:28px"><span class="fw">و</span> کلاس ششم که بودم، <strong>آقا رضا زمینی شدنش مبارک شد</strong> و هیچی دیگه، هر روز کنتاک داشتیم که:</p>
+    </div>
+    <div class="dialogue">حمییییییددددددددددددد! بیچه گوچگت درست خو نکردههههههه!</div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- BANDAR -->
+<section class="section" data-accent="cyan">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— فصل ششم —</div>
+    <h2 class="chap-title">بندر و جن</h2>
+    <p class="chap-tag">ماجرای چشم‌بستنِ مادرِ فناکار</p>
+    <div class="body-text">
+      <p><span class="fw">یکم</span> از کلاسا بیام بیرون نه؟</p>
+      <p>یادته بندر بودیم، فیلمای جنی نگاه می‌کردیم...؟</p>
+      <p>واقعاً یعنی خیلی قابل تکیه‌ای تو، زن. رسید به اون‌جا که جن پشت تابلوها قایم شده بود، بعد <strong>خودت چشماتو بستی</strong> و من داشتم سکته می‌کردم، و ازم می‌پرسیدی:</p>
+    </div>
+    <div class="dialogue">چی شد؟ چی شد؟ چی شددددددددددد؟</div>
+    <div class="body-text">
+      <p>یعنی درود بر شرفت واقعاً. مادرِ فداکار فقط خودت. 🤣</p>
+      <p>(بهتره بگیم این قسمت: <em>مادرِ فناکار</em>. 😅)</p>
+    </div>
+    <div class="aside" data-label="پینوشت فلسفی">ادموند برک می‌گفت ترس دو نوع است: ترسِ واقعی و ترسِ خیالی. مامان، در آن روز، ترسِ سوم را اختراع کرد: <strong>«ترسِ نمایشی»</strong>. یعنی وقتی خودت می‌ترسی، ولی چشمات را می‌بندی تا بچه‌ات بیشتر بترسه. 🌊</div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- SISTERS -->
+<section class="section" data-accent="orange">
+  <div class="sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="chap-kicker">— فصل هفتم —</div>
+    <h2 class="chap-title">تانکِ انقلاب</h2>
+    <p class="chap-tag">ترشی، مربا، دوشو، و خواهرهای غیرنرمال</p>
+    <div class="body-text">
+      <p><span class="fw">وای</span> خاطره‌ها خیلی زیادن. مغزم داره درد می‌کنه، نمی‌دونم کدومو باید بنویسم. 😭</p>
+      <p>هم نمی‌خوام چیزی از قلم بیفته. هم نمی‌شه همشو گنجوند واقعاً.</p>
+      <p>ذهنم درد می‌گیره واقعاً. کاش می‌شد همشونو به ترتیب یادم بیاد و بنویسم.</p>
+      <p>ولی خب، این باعث نمی‌شه باغای دلفارد و امیرک و اینارو فراموش کنم. 😌</p>
+    </div>
+    <div class="body-text" style="margin-top:26px">
+      <p>یعنی شما خواهرا یکیتون نرمال نیستین.</p>
+      <p>اون <strong>تانکِ انقلاب</strong> رو که همش بزاری ترشی، مربا، ترشی، مربا، ترشی، مربا، ترشی، مربا... <strong>دوشو!</strong> این اواخر دیگه دوشو هم درست می‌کرد. خدا ورگشته. 🤣</p>
+      <p>خودتم که <em>هل، زعفرون، آویشن، عطر</em> و از این داستانا.</p>
+      <p>اون جیغ‌جیغو (بووووو بشنوه چو وه کجام که ناکنه) هم که انقدر بلاتکلیفه، هنوز ما هم هر وقت می‌بینیمش غافلگیر می‌شیم.</p>
+      <p>وای وای واییییی! اون برجتون بشری یا جد ساداتتتتتت! فلفللللللللل! (بگو چرا هر جا میره پاچهٔ این و اونو می‌گیره؟ 😭)</p>
+      <p>اون همسفرت هم که احمدو کرده موشِ آزمایشگاهی. دستور ویتامین و دسر تیرامیسو و کیک و مربای زهرمار رو قاطی می‌کنه، می‌ده به خورد اون بدبخت.</p>
+      <p>هعیییییی، شماها واقعاً همتون عجبییین. 🤣</p>
+    </div>
+    <div class="hadith joke"><div class="hadith-ar">مَن أَکَلَ تُرشیَّ أُمِّهِ وَ لَم یَقُل بِه‌بِه، فَقَد کَفَر</div><div class="hadith-fa">هر که ترشیِ مادرش را بخورد و «به‌به» نگوید، کافر شده.</div><div class="hadith-src">— اسناد: ساختگی. فقط برای خنده. 😅</div></div>
+    <div class="wax-seal">م</div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="section finale-section" data-accent="gold">
+  <div class="sheet finale-sheet">
+    <div class="flourish tl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish tr"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish bl"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="flourish br"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 56 Q4 4 56 4"/><circle cx="56" cy="4" r="3" fill="currentColor"/></svg></div>
+    <div class="finale-candle">🕯️</div>
+    <div class="finale-kicker">— نُتِ ماندگار —</div>
+    <h2 class="finale-title">هل، زعفران، آویشن</h2>
+    <p class="finale-tag">و یک جملهٔ کوچک که تمامِ این رساله را می‌بندد</p>
+    <div class="finale-body">
+      <p>راستش رو بخوای، من نمی‌دونم این رساله رو چطور تموم کنم. چون هر جا که نگه دارم، انگار یه چیزِ مهم جا مونده.</p>
+      <p>همهٔ این خاطره‌ها، این شوخی‌ها، این دیالوگ‌های نصفه‌نیمه، فقط یه گوشهٔ کوچیک از یه چیزِ بزرگ‌ترن. چیزی که اسمش رو نمی‌دونم، ولی بوش رو می‌شناسم. <em>بوی هل و زعفران و آویشن.</em></p>
+      <p>شاید تو هم مثل همون ستاره‌های آسمون باشی؛ گاهی نورت از دید ما پنهون می‌شه، اما هیچ‌وقت خاموش نمی‌شی. تو همیشه اون بالاها، ثابت و درخشان، مراقبمون هستی.</p>
+      <p>شاید برای همین بود که گفتم «به مناسبتِ بی‌مناسبتی». چون هیچ مناسبتی نمی‌تونه اندازهٔ کافی بزرگ باشه برای این‌که بگم: <strong>من همه‌چیز رو یادمه.</strong></p>
+      <p>حتی اون لحظه‌هایی که فکر می‌کردی کسی نمی‌بینه. حتی اون روزهایی که خسته بودی و هیچ‌کس نفهمید.</p>
+      <p class="big">شما به بزرگی خودتون ببخشید فدات باشم، همین‌قدر از توانم برمی‌اومد.</p>
+    </div>
+    <div class="final-word">اینجا تمام نمی‌شود.</div>
+    <div class="music-wrap">
+      <h3 class="music-title">سه آهنگ برای تو</h3>
+      <p class="music-sub">هر کدام، یک جورِ دیگر گفتنِ حرفی که نمی‌شود گفت</p>
+      <div class="visualizer" id="visualizer">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="music-bottles">
+        <div class="music-btn" data-audio="maman.mp3" data-line="این برای آن روزهایی است که تو مرا دیدی و من نترسیدم.">
+          <div class="mb-emoji">🎵</div><div class="mb-label">برای مامان</div><div class="mb-file">maman.mp3</div>
+        </div>
+        <div class="music-btn" data-audio="love.mp3" data-line="این برای تمام چیزهایی است که هرگز نگفتم، ولی تو فهمیدی.">
+          <div class="mb-emoji">💖</div><div class="mb-label">عشق</div><div class="mb-file">love.mp3</div>
+        </div>
+        <div class="music-btn" data-audio="ozakkk.mp3" data-line="و این یکی، برای آن روزی که همه‌چیز دوباره خوب می‌شود.">
+          <div class="mb-emoji">🌿</div><div class="mb-label">آن روز</div><div class="mb-file">ozakkk.mp3</div>
+        </div>
+      </div>
+      <div class="music-line" id="musicLine"></div>
+      <div class="signature">با تمامِ خاطره‌ها، از طرف کسی که همیشه تو را دیده است.</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<audio id="bgAudio" loop></audio>
+<audio id="mainAudio"></audio>
+
+<script>
+(function(){
+  "use strict";
+
+  // ============ CONFIG ============
+  const BULLSHIT = [
+    "تو مردی؟ نامرد؟ بی غیرت؟ زن جن*ه؟",
+    "که به فاطمه زهرا گتومه خولکی، دو دستی زدومه تو سری، گفتی میزنی؟ گفتوم کوت ادروم ویست فقط",
+    "ننه کپسول داری؟ -هونی داروم تو اتاق وسطیه | اصن حالا که اطوره اصن نامویییییی - هعیییییییییی، حالا مو وی یه گنوگ چکار کنوم؟",
+    "طاهره نورالدین خان(کمپوت گوه🤣)",
+    "خریجه جلو پلیسی گته سوار بوده ای عاوونی برده کوستون خونه زهرا🤣",
+    "عذری سوار موتور بهنام بو بهنامم تک چرخی زه عذری سر همه جاش بو نشتر سیگاری اکشی🤣",
+    "خاله زهرا وختی غذا درست اکنه ای بس دستونی وی بنی خشک اکنه دگه دلت ناگره غذا بخوری",
+    "بووووو خدا چه عمریش داده ای ندا به امام که، بوده سکته کنی نمری؟",
+    "بوووووو یارواک چه هاررررین",
+    "بیچه سرون خودت اطورت کرده؟ -نکه ماتیکوم زده اطوره",
+    "ننه اکده نکش ای مو، مگه گووم اکده اکشی؟ -یعنی مو گووروم اکدرت ای مو کشی؟",
+    "خداشاهده خیلی نفهمیگه",
+    "سارا ای محمد خانی بلند کرده دوتایی کونکا کوتن رو زمین، زهرا یوسفم نشته وه خنده و طیبه هم نون چای اخوردنه",
+    "استورین خاله عذری که ای رسولی ارستا تو پی‌ویش",
+    "ینی خاله فاطمه یه اواخر عین تمساح اجنه بودر، عا ای چشونی، عا ای خط چشم ت*میش، عا هم ای دندونونی، افسانه‌هون اگون حامد همیشه آیت‌الکرسیش اخوند",
+    "ارررررررررمیا مامان کاش ای توم ریدرررررررررر نمزاییدر",
+    "خدا ای محمدعلی رحمت کنه خیلی نفهمر",
+    "عمو جلیلللللل بووووو اوخ ندر عمو جلیللللللل",
+    "عا عاعا عا یه گنوگ بوده موتی گته، عاعاعاعااعا یه ایتی چه اکردنه",
+    "ادونی چیه مصومه؟ وه عاوون رببببطی نداره مو هررررر کار دلم اخواهه اکنوم 🖕🖕🖕🖕👉🏻🤌👌🏻🫴🫳🫱💁‍♀️🤷‍♀️"
+  ];
+
+  const MODES = ['wa','note','toast','thought','tag'];
+  const COLORS = ['#d4a942','#ff2a8e','#00f0ff','#b537f2','#00ff9d','#ff8c1a'];
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  // ============ AUDIO SYSTEM ============
+  const AudioSystem = {
+    ctx: null,
+    bgNodes: [],
+    isPlaying: false,
+
+    init() {
+      if (this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = 0.6;
+      this.masterGain.connect(this.ctx.destination);
+    },
+
+    resume() {
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    },
+
+    stopAll() {
+      this.bgNodes.forEach(n => { try { n.stop(); } catch(e){} });
+      this.bgNodes = [];
+      const bgAudio = document.getElementById('bgAudio');
+      const mainAudio = document.getElementById('mainAudio');
+      if (bgAudio) { bgAudio.pause(); bgAudio.currentTime = 0; }
+      if (mainAudio) { mainAudio.pause(); mainAudio.currentTime = 0; }
+      this.isPlaying = false;
+    },
+
+    playBackground() {
+      this.init(); this.resume();
+      this.stopAll();
+      const bgAudio = document.getElementById('bgAudio');
+      if (!bgAudio) return;
+      bgAudio.src = 'maman.mp3';
+      const p = bgAudio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          this.isPlaying = true;
+          this.startVisualizer();
+        }).catch(() => {
+          this.playSynthesizedBackground();
+        });
+      } else {
+        this.playSynthesizedBackground();
+      }
+    },
+
+    playSynthesizedBackground() {
+      this.init(); this.resume();
+      if (!this.ctx) return;
+      this.stopAll();
+      const now = this.ctx.currentTime;
+      const bgGain = this.ctx.createGain();
+      bgGain.gain.setValueAtTime(0, now);
+      bgGain.gain.linearRampToValueAtTime(0.06, now + 2);
+      bgGain.connect(this.masterGain);
+      const chords = [
+        [261.63, 329.63, 392.00],
+        [220.00, 261.63, 329.63],
+        [293.66, 349.23, 440.00],
+        [196.00, 246.94, 293.66]
+      ];
+      chords.forEach((chord, i) => {
+        chord.forEach((freq, j) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          g.gain.value = 0;
+          const t = now + i * 2 + j * 0.2;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.08, t + 1.5);
+          g.gain.linearRampToValueAtTime(0, t + 4);
+          osc.connect(g); g.connect(bgGain);
+          osc.start(t); osc.stop(t + 4.5);
+          this.bgNodes.push(osc);
+        });
+      });
+      this.isPlaying = true;
+      this.startVisualizer();
+    },
+
+    playFile(filename, btn) {
+      this.init(); this.resume();
+      this.stopAll();
+      const mainAudio = document.getElementById('mainAudio');
+      if (!mainAudio) return;
+      mainAudio.src = filename;
+      const p = mainAudio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          this.isPlaying = true;
+          this.startVisualizer();
+          btn.classList.add('playing');
+        }).catch(() => {
+          this.playFallbackTone(filename, btn);
+        });
+      } else {
+        this.playFallbackTone(filename, btn);
+      }
+    },
+
+    playFallbackTone(filename, btn) {
+      this.init(); this.resume();
+      this.stopAll();
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      const freq = filename.includes('maman') ? 440 : filename.includes('love') ? 523.25 : 392;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 3);
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(0.1, now + 0.5);
+      g.gain.linearRampToValueAtTime(0, now + 3);
+      osc.connect(g); g.connect(this.masterGain);
+      osc.start(now); osc.stop(now + 3.2);
+      this.isPlaying = true;
+      this.startVisualizer();
+      btn.classList.add('playing');
+    },
+
+    toggle() {
+      if (this.isPlaying) {
+        this.stopAll();
+        this.stopVisualizer();
+        $$('.music-btn').forEach(b => b.classList.remove('playing'));
+      } else {
+        this.playBackground();
+      }
+    },
+
+    startVisualizer() {
+      const v = document.getElementById('visualizer');
+      if (v) v.classList.add('on');
+    },
+    stopVisualizer() {
+      const v = document.getElementById('visualizer');
+      if (v) v.classList.remove('on');
+    }
+  };
+
+  // ============ MUSIC BUTTONS ============
+  $$('.music-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const file = btn.dataset.audio;
+      const line = btn.dataset.line;
+      $$('.music-btn').forEach(b => b.classList.remove('playing'));
+      AudioSystem.playFile(file, btn);
+      const ml = document.getElementById('musicLine');
+      if (ml) {
+        ml.textContent = line || '';
+        ml.classList.add('show');
+      }
+    });
+  });
+
+  // ============ MUSIC TOGGLE ============
+  const musicToggle = document.getElementById('musicToggle');
+  if (musicToggle) {
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      AudioSystem.toggle();
+    });
+  }
+
+  // ============ COVER ============
+  const cover = document.getElementById('cover');
+  const book = document.getElementById('book');
+  if (cover) {
+    cover.addEventListener('click', () => {
+      cover.classList.add('open');
+      if (book) book.classList.add('visible');
+      AudioSystem.init();
+      AudioSystem.resume();
+      setTimeout(() => AudioSystem.playBackground(), 300);
+      setTimeout(() => cover.style.display = 'none', 1500);
+      startBullshitLoop();
+    });
+  }
+
+  // ============ SCROLL REVEAL + REVELIO ============
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        entry.target.querySelectorAll('.rv').forEach((el, idx) => {
+          setTimeout(() => el.classList.add('on'), idx * 30);
+        });
+      } else {
+        entry.target.classList.remove('in');
+        entry.target.querySelectorAll('.rv').forEach(el => el.classList.remove('on'));
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  $$('.section').forEach(s => io.observe(s));
+
+  // ============ TILT EFFECT ============
+  $$('.sheet').forEach(sheet => {
+    sheet.addEventListener('mousemove', (e) => {
+      const rect = sheet.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      sheet.style.transform = `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+    });
+    sheet.addEventListener('mouseleave', () => {
+      sheet.style.transform = 'rotateY(0) rotateX(0)';
+    });
+  });
+
+  // ============ PROGRESS ============
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    const fill = document.getElementById('topProgress');
+    if (fill) fill.style.width = p + '%';
+  }, { passive: true });
+
+  // ============ CELESTIAL BACKGROUND ============
+  function randomColor() {
+    return COLORS[Math.floor(Math.random() * COLORS.length)];
+  }
+
+  function generateConstellations() {
+    const layer = document.getElementById('constellationLayer');
+    if (!layer) return;
+    const numConstellations = 6;
+    for (let i = 0; i < numConstellations; i++) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'constellation');
+      svg.setAttribute('width', '100%');
+      svg.setAttribute('height', '100%');
+      svg.style.position = 'absolute';
+      svg.style.inset = '0';
+      const points = [];
+      const numPoints = 5 + Math.floor(Math.random() * 5);
+      for (let j = 0; j < numPoints; j++) {
+        points.push({
+          x: 10 + Math.random() * 80,
+          y: 10 + Math.random() * 80
+        });
+      }
+      let path = '';
+      points.forEach((p, idx) => {
+        if (idx === 0) path += `M${p.x}% ${p.y}%`;
+        else path += ` L${p.x}% ${p.y}%`;
+      });
+      const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      pathEl.setAttribute('d', path);
+      svg.appendChild(pathEl);
+      points.forEach(p => {
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', p.x + '%');
+        circle.setAttribute('cy', p.y + '%');
+        circle.setAttribute('r', '2.5');
+        svg.appendChild(circle);
+      });
+      layer.appendChild(svg);
+    }
+  }
+
+  function spawnBackground() {
+    const starLayer = document.getElementById('starLayer');
+    const petalLayer = document.getElementById('petalLayer');
+    const orbLayer = document.getElementById('orbLayer');
+    const bubbleLayer = document.getElementById('bubbleLayer');
+
+    if (starLayer) {
+      for (let i = 0; i < 100; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+        s.style.setProperty('--color', randomColor());
+        starLayer.appendChild(s);
+      }
+    }
+    if (orbLayer) {
+      for (let i = 0; i < 6; i++) {
+        const o = document.createElement('div');
+        o.className = 'orb';
+        o.style.setProperty('--size', (120 + Math.random() * 180) + 'px');
+        o.style.setProperty('--dur', (15 + Math.random() * 15) + 's');
+        o.style.setProperty('--color', randomColor());
+        o.style.left = Math.random() * 100 + '%';
+        o.style.top = Math.random() * 100 + '%';
+        orbLayer.appendChild(o);
+      }
+    }
+    if (petalLayer) {
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.setProperty('--dur', (12 + Math.random() * 10) + 's');
+        p.style.setProperty('--color', randomColor());
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        petalLayer.appendChild(p);
+      }
+    }
+    if (bubbleLayer) {
+      const emojis = ['✨','🌟','💫','🌸','🌿','🍃','💛','🕊️','🪷','🌺'];
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        b.style.left = Math.random() * 100 + '%';
+        b.style.top = Math.random() * 100 + '%';
+        b.style.setProperty('--size', (20 + Math.random() * 30) + 'px');
+        b.style.setProperty('--dur', (10 + Math.random() * 10) + 's');
+        b.style.setProperty('--color', randomColor());
+        b.style.animationDelay = (Math.random() * 10) + 's';
+        bubbleLayer.appendChild(b);
+      }
+    }
+  }
+  generateConstellations();
+  spawnBackground();
+
+  // ============ BULLSHIT LOOP (Strict Bounds) ============
+  let bsInterval = null;
+  function showBullshit() {
+    if (document.hidden) return;
+    const layer = document.getElementById('bullshitLayer');
+    if (!layer) return;
+    const mode = MODES[Math.floor(Math.random() * MODES.length)];
+    const text = BULLSHIT[Math.floor(Math.random() * BULLSHIT.length)];
+    const el = document.createElement('div');
+    el.className = `bs bs-${mode}`;
+    el.textContent = text;
+    
+    el.style.left = '-9999px'; // Hide initially to measure
+    el.style.top = '-9999px';
+    el.style.maxWidth = Math.min(340, window.innerWidth - 40) + 'px';
+    layer.appendChild(el);
+    
+    // Measure exact dimensions
+    const rect = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    
+    // Calculate strict boundaries (20px padding)
+    const maxLeft = Math.max(20, vw - rect.width - 20);
+    const maxTop = Math.max(20, vh - rect.height - 20);
+    
+    const randomLeft = Math.max(20, Math.min(maxLeft, Math.random() * maxLeft));
+    const randomTop = Math.max(20, Math.min(maxTop, Math.random() * maxTop));
+    
+    el.style.left = randomLeft + 'px';
+    el.style.top = randomTop + 'px';
+
+    const close = document.createElement('button');
+    close.className = 'bs-close';
+    close.textContent = '×';
+    close.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 500);
+    });
+    el.appendChild(close);
+
+    setTimeout(() => {
+      if (el.parentNode) {
+        el.classList.add('out');
+        setTimeout(() => el.remove(), 500);
+      }
+    }, 6000 + Math.random() * 3000);
+
+    el.addEventListener('click', () => {
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 500);
+    });
+  }
+  function startBullshitLoop() {
+    if (bsInterval) return;
+    setTimeout(showBullshit, 4000);
+    bsInterval = setInterval(showBullshit, 10000 + Math.random() * 5000);
+  }
+
+  // ============ REVELIO INIT (wrap words) ============
+  function initRevelio() {
+    $$('.body-text, .dialogue, .aside, .hadith, .finale-body').forEach(block => {
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null, false);
+      const nodes = [];
+      let n;
+      while (n = walker.nextNode()) {
+        if (n.nodeValue.trim() && !n.parentElement.closest('strong, em, .fw, .rv')) {
+          nodes.push(n);
+        }
+      }
+      nodes.forEach(node => {
+        const words = node.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        words.forEach(w => {
+          if (w.trim()) {
+            const span = document.createElement('span');
+            span.className = 'rv';
+            span.textContent = w;
+            frag.appendChild(span);
+          } else {
+            frag.appendChild(document.createTextNode(w));
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+    $$('.section').forEach(s => io.observe(s));
+  }
+  initRevelio();
+
+  // ============ AUDIO UNLOCK ON FIRST CLICK ============
+  document.addEventListener('click', () => {
+    AudioSystem.init();
+    AudioSystem.resume();
+  }, { once: true });
+
+})();
+</script>
+</body>
+</html>
